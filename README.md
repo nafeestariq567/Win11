@@ -13,6 +13,7 @@ A centralized, forensic-grade engineering repository containing all diagnostic r
 | **[`win11-debloat/`](win11-debloat/)** | Modular, safety-first debloat pipeline: safety baseline, privacy/telemetry hardening, bloatware purge, and service optimization. | `irm https://raw.githubusercontent.com/nafeestariq567/Win11/main/win11-debloat/Apply-Win11Debloat.ps1 \| iex` |
 | **[`brave-debloat/`](brave-debloat/)** | Privacy-first debloater and telemetry hardener for Brave and Brave Beta on Windows 11. | `irm https://raw.githubusercontent.com/nafeestariq567/Win11/main/brave-debloat/Apply-BraveDebloat.ps1 \| iex` |
 | **[`app-locker/`](app-locker/)** | Universal Desktop App Locker: password-protects any desktop app shortcut (e.g. Brave Beta) with salted SHA-256 master password dialog. | `powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Win11\app-locker\Lock-App.ps1"` |
+| **[`ssd-health-check/`](ssd-health-check/)** | NVMe SSD health audit toolkit, CrystalDiskInfo SMART baseline (`CT1000P3SSD8` + `WDC PC SN720`), storage event-log check, and online `chkdsk /scan` wrapper. | `irm https://raw.githubusercontent.com/nafeestariq567/Win11/main/ssd-health-check/Check-SSDHealth.ps1 \| iex` |
 
 ---
 
@@ -62,16 +63,23 @@ C:\Win11\
 │   ├── BraveRestore.reg               # Full restoration registry file
 │   └── Run-Debloat.cmd                # 1-click execution wrapper
 │
-└── app-locker/                        # Universal Desktop App Locker
-    ├── README.md                      # Architecture & usage instructions
+├── app-locker/                        # Universal Desktop App Locker
+│   ├── README.md                      # Architecture & usage instructions
+│   ├── START_HERE.md                  # Module quick start
+│   ├── AppLocker.cs                   # C# source code for native Windows GUI gatekeeper
+│   ├── AppLocker.exe                  # Compiled native Windows GUI executable (/target:winexe)
+│   ├── Lock-App.ps1                   # Shortcut inspector & locker
+│   ├── Unlock-App.ps1                 # 1-click shortcut restorer
+│   ├── Reset-Password.ps1             # Master password manager
+│   ├── config/                        # Salted SHA-256 master hash
+│   └── apps/                          # App profiles & backup .lnk files
+│
+└── ssd-health-check/                  # NVMe SSD Health Check & Forensic Audit
+    ├── README.md                      # Verified SMART baseline, 6-month wear & event audit
     ├── START_HERE.md                  # Module quick start
-    ├── AppLocker.cs                   # C# source code for native Windows GUI gatekeeper
-    ├── AppLocker.exe                  # Compiled native Windows GUI executable (/target:winexe)
-    ├── Lock-App.ps1                   # Shortcut inspector & locker
-    ├── Unlock-App.ps1                 # 1-click shortcut restorer
-    ├── Reset-Password.ps1             # Master password manager
-    ├── config/                        # Salted SHA-256 master hash
-    └── apps/                          # App profiles & backup .lnk files
+    ├── Check-SSDHealth.ps1            # Automated physical disk, volume & event-log check
+    ├── Run_SSD_Health_Check_Admin.cmd # 1-click elevated wrapper (includes chkdsk /scan)
+    └── reports/                       # Saved CrystalDiskInfo SMART exports
 ```
 
 ### Separation of Concerns:
@@ -91,7 +99,9 @@ Full specifications are maintained in [`SYSTEM_SPECS.md`](SYSTEM_SPECS.md):
 - **RAM:** **32.0 GB** (31.8 GB usable) @ 2667 MHz
 - **Dedicated GPU:** NVIDIA GeForce RTX 2070 with Max-Q Design (8 GB VRAM)
 - **Integrated GPU:** Intel UHD Graphics 630 (128 MB VRAM)
-- **Storage:** 1.38 TB NVMe SSD (939 GB used)
+- **Storage:** Dual NVMe SSDs (`1.38 TiB` total formatted) behind Intel RST (`iaStorAC`):
+  - Disk 0: Crucial P3 `CT1000P3SSD8` (`1 TB` / `931.51 GB` — `C:` & `D:`)
+  - Disk 1: WD PC SN720 `SDAPNTW-512G-1014` (`512 GB` / `476.94 GB` — `E:`)
 - **Displays:**
   - Display 1: Internal 17.3" Panel (`AUO409D`) @ **144 Hz** (Intel iGPU)
   - Display 2: External Lenovo Monitor (`LEN60A8`) @ **60 Hz** (NVIDIA dGPU)

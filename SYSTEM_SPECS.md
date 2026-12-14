@@ -15,7 +15,7 @@
 | **Installed RAM** | **32.0 GB** (31.8 GB usable) @ **2667 MHz** |
 | **Primary GPU (Dedicated)** | **NVIDIA GeForce RTX 2070 with Max-Q Design (8 GB GDDR6 VRAM)** |
 | **Secondary GPU (Integrated)**| **Intel(R) UHD Graphics 630 (128 MB VRAM)** |
-| **Storage** | 1.38 TB NVMe SSD (WDC PC SN720 / ~939 GB used) |
+| **Storage** | Dual NVMe SSDs (`1.38 TiB` total formatted, Intel RST `iaStorAC`): Disk 0 `CT1000P3SSD8` (`1 TB` — `C:`, `D:`) + Disk 1 `WDC PC SN720 SDAPNTW-512G-1014` (`512 GB` — `E:`) |
 | **Device ID** | `EC866E8C-9794-464F-97DA-C799A054B5C9` |
 | **Product ID** | `00330-51989-98145-AAOEM` |
 | **System Type** | 64-bit operating system, x64-based processor |
